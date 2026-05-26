@@ -1,0 +1,237 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Mohammed</title>
+    <style>
+        /* إعدادات الخلفية الوردية الكاملة مثل الصورة بالضبط */
+        body {
+            background-color: #F6C9D1; 
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            height: 100vh;
+            margin: 0;
+            flex-direction: column;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            overflow: hidden;
+            position: relative;
+        }
+
+        /* حاوية عناصر الكعكة والتهنئة */
+        .container {
+            text-align: center;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+        }
+
+        /* --- تصميم الكعكة بالكود --- */
+        .cake {
+            position: relative;
+            width: 260px;
+            height: 110px;
+            background: #BA967B; /* لون طبقات الكعكة البني */
+            border-radius: 0 0 6px 6px;
+            margin-top: 60px;
+            box-shadow: 0 4px 15px rgba(0, 0, 0, 0.04);
+        }
+
+        /* الخطوط الداخلية للطبقات (الكريمة بالوسط) */
+        .cake::before {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 10px;
+            background: #9D775B; /* لون بني أغمق للطبقة الوسطى */
+            top: 40px;
+            left: 0;
+        }
+
+        /* طبقة ثانية للكريمة الداخلية */
+        .cake::after {
+            content: "";
+            position: absolute;
+            width: 100%;
+            height: 8px;
+            background: #EED6C4;
+            top: 45px;
+            left: 0;
+        }
+
+        /* الكريمة البيضاء السائحة في الأعلى */
+        .frosting {
+            position: absolute;
+            width: 260px;
+            height: 25px;
+            background: #FFFFFF;
+            border-radius: 8px 8px 0 0;
+            top: -20px;
+            left: 0;
+            z-index: 2;
+        }
+
+        /* تأثير قطرات الكريمة النازلة */
+        .drips {
+            position: absolute;
+            width: 100%;
+            height: 35px;
+            top: 0;
+            left: 0;
+            z-index: 2;
+        }
+
+        .drip {
+            position: absolute;
+            background: #FFFFFF;
+            width: 18px;
+            border-radius: 0 0 10px 10px;
+        }
+        /* توزيع القطرات بأطوال مختلفة لتشبه الصورة */
+        .drip:nth-child(1) { left: 5px; height: 35px; width: 14px; }
+        .drip:nth-child(2) { left: 35px; height: 45px; }
+        .drip:nth-child(3) { left: 80px; height: 30px; }
+        .drip:nth-child(4) { left: 115px; height: 42px; }
+        .drip:nth-child(5) { left: 155px; height: 32px; }
+        .drip:nth-child(6) { left: 200px; height: 45px; }
+        .drip:nth-child(7) { left: 235px; height: 30px; width: 15px; }
+
+        /* الصحن أو الخط الأبيض السفلي */
+        .plate {
+            width: 320px;
+            height: 6px;
+            background: #FFFFFF;
+            border-radius: 10px;
+            margin-top: 2px;
+            opacity: 0.9;
+        }
+
+        /* --- الشمعة --- */
+        .candle {
+            position: absolute;
+            width: 8px;
+            height: 55px;
+            background: #FFFFFF;
+            top: -70px;
+            left: 50%;
+            transform: translateX(-50%);
+            border-radius: 2px;
+            z-index: 1;
+        }
+
+        /* --- اللهب الحقيقي والمتحرك --- */
+        .flame {
+            position: absolute;
+            background: linear-gradient(to bottom, #FFD166 0%, #FF8A00 60%, #FF3E00 100%);
+            width: 14px;
+            height: 24px;
+            border-radius: 50% 50% 20% 20% / 60% 60% 40% 40%;
+            top: -28px;
+            left: 50%;
+            transform-origin: center bottom; /* نقطة الارتكاز من الأسفل لتبدو حقيقية */
+            animation: realFlame 1.2s ease-in-out infinite alternate;
+            box-shadow: 0 0 10px rgba(255, 171, 76, 0.5), 
+                        0 0 20px rgba(255, 132, 0, 0.4), 
+                        0 0 30px rgba(255, 62, 0, 0.2);
+        }
+
+        /* الدخان الخفيف فوق الشمعة */
+        .smoke {
+            position: absolute;
+            width: 2px;
+            height: 15px;
+            background: rgba(255,255,255,0.2);
+            top: -45px;
+            left: 50%;
+            transform: translateX(-50%);
+            filter: blur(1px);
+        }
+
+        /* أنيميشن يدمج التمايل الجانبي مع تغيير الحجم والإضاءة (تأثير النار الحقيقية) */
+        @keyframes realFlame {
+            0% { 
+                transform: translateX(-50%) scaleX(0.95) scaleY(0.95) rotate(-1.5deg); 
+                opacity: 0.95;
+            }
+            25% {
+                transform: translateX(-50%) scaleX(1.05) scaleY(1.02) rotate(1deg);
+            }
+            50% { 
+                transform: translateX(-50%) scaleX(0.9) scaleY(1.05) rotate(-0.5deg); 
+                opacity: 1;
+            }
+            75% {
+                transform: translateX(-50%) scaleX(1.02) scaleY(0.98) rotate(1.5deg);
+            }
+            100% { 
+                transform: translateX(-48%) scaleX(1) scaleY(1.1) rotate(-1deg); 
+                opacity: 0.97;
+                filter: drop-shadow(0 0 15px #FF8400);
+            }
+        }
+
+        /* --- نص التهنئة --- */
+        .greeting-text {
+            margin-top: 50px;
+            font-size: 34px;
+            color: #513B3E;
+            font-weight: 300;
+            font-style: italic;
+            line-height: 1.3;
+        }
+
+        .sub-text {
+            font-size: 28px;
+            display: block;
+            margin-top: 2px;
+        }
+
+        /* تأثير الفتات المتناثر الأبيض في الخلفية */
+        .confetti {
+            position: absolute;
+            width: 4px;
+            height: 4px;
+            background: rgba(255, 255, 255, 0.4);
+            border-radius: 50%;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="confetti" style="top: 20%; left: 15%;"></div>
+    <div class="confetti" style="top: 25%; left: 80%;"></div>
+    <div class="confetti" style="top: 35%; left: 25%;"></div>
+    <div class="confetti" style="top: 15%; left: 70%;"></div>
+    <div class="confetti" style="top: 60%; left: 10%;"></div>
+    <div class="confetti" style="top: 55%; left: 85%;"></div>
+
+    <div class="container">
+        <div class="cake">
+            <div class="candle">
+                <div class="smoke"></div>
+                <div class="flame"></div>
+            </div>
+            
+            <div class="frosting"></div>
+            <div class="drips">
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+                <div class="drip"></div>
+            </div>
+        </div>
+        
+        <div class="plate"></div>
+
+        <div class="greeting-text">
+            happy birthday Mohammed❤️
+            
+        </div>
+    </div>
+
+</body>
+</html>
